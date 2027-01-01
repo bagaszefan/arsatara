@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="ID">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio - Kenzie Arsa Dewantara</title>
+    <title>PORTOFOLIO - KENZIE ARSA DEWANTARA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,57 +11,74 @@
 </head>
 <body>
 
+    <div class="side-backdrop" id="sideBackdrop"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-label="MENU HALAMAN">
+        <div class="side-drawer-header">
+            <span>MENU HALAMAN</span>
+            <button type="button" class="close-drawer-btn" id="closeDrawerBtn" aria-label="TUTUP MENU">&times;</button>
+        </div>
+        <nav class="side-drawer-list">
+            <a href="index.html">BERANDA</a>
+            <a href="pkl.html">JURNAL PKL</a>
+            <a href="work.html">TUGAS SEKOLAH</a>
+            <a href="about.html">TENTANG SAYA</a>
+        </nav>
+    </aside>
+
     <main class="hero-split">
         <div class="hero-photo">
-            <!-- Ganti baris komentar di bawah dengan file foto Anda, misalnya: -->
-            <!-- <img src="foto-kenzie.jpg" alt="Foto Kenzie Arsa Dewantara"> -->
-            <span>[ Foto Anda ]</span>
-            <small>Ganti dengan &lt;img src="nama-foto.jpg"&gt;</small>
+            <!-- GANTI KOMENTAR DI BAWAH DENGAN FOTO ANDA, MISALNYA: -->
+            <!-- <img src="FOTO-KENZIE.JPG" alt="FOTO KENZIE ARSA DEWANTARA"> -->
+            <span>[ FOTO ANDA ]</span>
+            <small>GANTI DENGAN &lt;IMG SRC="NAMA-FOTO.JPG"&gt;</small>
         </div>
 
         <div class="hero-info">
-            <span class="hero-tag">Portofolio Digital</span>
-            <h2>Kenzie Arsa Dewantara</h2>
-            <p>Selamat datang di halaman portofolio saya. Tekan tombol di bawah untuk membuka menu halaman.</p>
+            <span class="hero-tag">PORTOFOLIO DIGITAL</span>
+            <h2>KENZIE ARSA DEWANTARA</h2>
+            <p>SELAMAT DATANG DI HALAMAN PORTOFOLIO SAYA. TEKAN TOMBOL DI BAWAH UNTUK MEMBUKA KOTAK MENU DARI SAMPING KIRI.</p>
 
-            <div class="menu-wrapper" id="menuWrapper">
-                <button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="menuDropdown">
-                    <span>Menu Halaman</span>
-                    <span class="menu-arrow" aria-hidden="true">&#9662;</span>
-                </button>
-
-                <div class="menu-dropdown" id="menuDropdown" role="menu">
-                    <a href="index.html" role="menuitem">Beranda</a>
-                    <a href="pkl.html" role="menuitem">Jurnal PKL</a>
-                    <a href="work.html" role="menuitem">Tugas Sekolah</a>
-                    <a href="about.html" role="menuitem">Tentang Saya</a>
-                </div>
-            </div>
+            <button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="sideDrawer">
+                <span>BUKA MENU</span>
+                <span class="menu-arrow" aria-hidden="true">&#8594;</span>
+            </button>
         </div>
     </main>
 
     <script>
-        const menuWrapper = document.getElementById('menuWrapper');
         const menuTrigger = document.getElementById('menuTrigger');
-        const menuDropdown = document.getElementById('menuDropdown');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const sideBackdrop = document.getElementById('sideBackdrop');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+        function bukaMenu() {
+            sideDrawer.classList.add('open');
+            sideBackdrop.classList.add('open');
+            menuTrigger.setAttribute('aria-expanded', 'true');
+        }
+
+        function tutupMenu() {
+            sideDrawer.classList.remove('open');
+            sideBackdrop.classList.remove('open');
+            menuTrigger.setAttribute('aria-expanded', 'false');
+        }
 
         menuTrigger.addEventListener('click', function (event) {
             event.stopPropagation();
-            const isOpen = menuDropdown.classList.toggle('open');
-            menuTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-
-        document.addEventListener('click', function (event) {
-            if (!menuWrapper.contains(event.target)) {
-                menuDropdown.classList.remove('open');
-                menuTrigger.setAttribute('aria-expanded', 'false');
+            if (sideDrawer.classList.contains('open')) {
+                tutupMenu();
+            } else {
+                bukaMenu();
             }
         });
 
+        closeDrawerBtn.addEventListener('click', tutupMenu);
+        sideBackdrop.addEventListener('click', tutupMenu);
+
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
-                menuDropdown.classList.remove('open');
-                menuTrigger.setAttribute('aria-expanded', 'false');
+                tutupMenu();
             }
         });
     </script>
