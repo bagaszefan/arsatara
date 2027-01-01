@@ -11,30 +11,60 @@
 </head>
 <body>
 
-    <header>
-        <h1>Kenzie's Portfolio</h1>
-        <nav>
-            <a href="index.html" class="active">Beranda</a>
-            <a href="pkl.html">Jurnal PKL</a>
-            <a href="work.html">Tugas Sekolah</a>
-            <a href="about.html">Tentang Saya</a>
-        </nav>
-    </header>
+    <main class="hero-split">
+        <div class="hero-photo">
+            <!-- Ganti baris komentar di bawah dengan file foto Anda, misalnya: -->
+            <!-- <img src="foto-kenzie.jpg" alt="Foto Kenzie Arsa Dewantara"> -->
+            <span>[ Foto Anda ]</span>
+            <small>Ganti dengan &lt;img src="nama-foto.jpg"&gt;</small>
+        </div>
 
-    <main class="hero">
-        <h2>Kenzie Arsa Dewantara</h2>
-        <p>Selamat datang di portofolio digital saya. Di sini Anda dapat melihat dokumentasi kegiatan PKL mingguan, kumpulan tugas mata pelajaran sekolah, serta informasi profil saya.</p>
-        
-        <div class="btn-group">
-            <a href="pkl.html" class="btn btn-primary">Jurnal PKL</a>
-            <a href="work.html" class="btn btn-secondary">Tugas Sekolah</a>
-            <a href="about.html" class="btn btn-outline">Tentang Saya</a>
+        <div class="hero-info">
+            <span class="hero-tag">Portofolio Digital</span>
+            <h2>Kenzie Arsa Dewantara</h2>
+            <p>Selamat datang di halaman portofolio saya. Tekan tombol di bawah untuk membuka menu halaman.</p>
+
+            <div class="menu-wrapper" id="menuWrapper">
+                <button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="menuDropdown">
+                    <span>Menu Halaman</span>
+                    <span class="menu-arrow" aria-hidden="true">&#9662;</span>
+                </button>
+
+                <div class="menu-dropdown" id="menuDropdown" role="menu">
+                    <a href="index.html" role="menuitem">Beranda</a>
+                    <a href="pkl.html" role="menuitem">Jurnal PKL</a>
+                    <a href="work.html" role="menuitem">Tugas Sekolah</a>
+                    <a href="about.html" role="menuitem">Tentang Saya</a>
+                </div>
+            </div>
         </div>
     </main>
 
-    <footer>
-        &copy; 2027 Kenzie Arsa Dewantara. All rights reserved.
-    </footer>
+    <script>
+        const menuWrapper = document.getElementById('menuWrapper');
+        const menuTrigger = document.getElementById('menuTrigger');
+        const menuDropdown = document.getElementById('menuDropdown');
+
+        menuTrigger.addEventListener('click', function (event) {
+            event.stopPropagation();
+            const isOpen = menuDropdown.classList.toggle('open');
+            menuTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!menuWrapper.contains(event.target)) {
+                menuDropdown.classList.remove('open');
+                menuTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                menuDropdown.classList.remove('open');
+                menuTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
 
 </body>
 </html>
