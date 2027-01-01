@@ -20,8 +20,8 @@
 html, body {
     width: 100%; min-height: 100vh;
     background:
-        radial-gradient(circle at 15% 20%, rgba(148, 163, 184, 0.2), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 15% 20%, rgba(148, 163, 184, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.16), transparent 42%),
         var(--bg-color);
     color: var(--text-main);
     font-family: 'General Sans', sans-serif;
@@ -71,7 +71,7 @@ html, body {
 .badge {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 6px 14px; border-radius: 99px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.75);
     background: var(--badge-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -100,99 +100,83 @@ h1 span {
 }
 @keyframes gradientText { from { background-position: 0% center; } to { background-position: 200% center; } }
 
-/* 3. Kotak satu paket bergaya iPhone Glass & bisa digeser kursor */
+/* 3. iPhone Glass Dock dengan Sliding Bubble Indicator */
 .hero-buttons {
     position: relative;
-    z-index: 20;
-    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    padding: 8px 8px 8px 14px;
-    border-radius: 24px;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
     background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.58) 0%,
-        rgba(255, 255, 255, 0.28) 100%
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.32) 100%
     );
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     box-shadow:
-        0 18px 40px -10px rgba(15, 23, 42, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.06);
-    cursor: grab;
-    touch-action: none;
-    will-change: transform;
+        0 18px 40px -12px rgba(15, 23, 42, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.05);
     opacity: 0;
     animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-    transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.hero-buttons.dragging {
-    cursor: grabbing;
+/* Kapsul kaca yang meluncur mengikuti kursor (seperti tab bar iPhone) */
+.nav-bubble {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    height: calc(100% - 12px);
+    width: 120px;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(30, 41, 59, 0.88) 100%
+    );
     box-shadow:
-        0 28px 55px -12px rgba(15, 23, 42, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    border-color: rgba(255, 255, 255, 0.95);
-}
-
-/* Penanda geser (drag handle) */
-.drag-grip {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 4px 4px 4px 0;
-    opacity: 0.45;
+        0 8px 20px -4px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     pointer-events: none;
-}
-.drag-grip span {
-    display: block;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #0f172a;
+    z-index: 0;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
+    opacity: 0;
 }
 
 .g-btn {
-    position: relative; display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 18px; border-radius: 16px; text-decoration: none;
-    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
-    color: #1e293b;
-    background: rgba(255, 255, 255, 0.36);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    overflow: hidden;
-    -webkit-user-drag: none;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+    transition: color 0.3s ease;
 }
 
-.g-btn-special {
-    background: rgba(15, 23, 42, 0.86);
+.g-btn.is-active {
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
-}
-.g-btn-special::after {
-    content: "";
-    position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
-    transform: skewX(-20deg);
-    animation: shine 4s infinite;
-}
-@keyframes shine {
-    0%, 75% { left: -100%; }
-    100% { left: 160%; }
-}
-.g-btn-special:hover {
-    background: rgba(15, 23, 42, 0.96); transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
 }
 
-.g-btn-primary:hover, .g-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.78);
-    color: #0f172a; transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+.g-btn span:last-child {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.g-btn span:last-child { transition: transform 0.25s ease; }
-.g-btn:hover span:last-child { transform: translate(2px, -1px); }
+.g-btn.is-active span:last-child {
+    transform: translate(2px, -1px);
+}
 
 /* 4. Kartu foto muncul keempat dengan efek scale */
 .visual {
@@ -277,8 +261,13 @@ h1 span {
 @media (max-width: 768px) {
     .hero { display: flex; flex-direction: column; text-align: center; gap: 32px; }
     .content { align-items: center; }
-    .hero-buttons { justify-content: center; padding: 8px; }
-    .drag-grip { display: none; }
+    .hero-buttons {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .hero-buttons::-webkit-scrollbar { display: none; }
+    .g-btn { padding: 10px 15px; font-size: 10.5px; }
     .photo-card { width: 215px; height: 280px; }
 }
 </style>
@@ -292,13 +281,12 @@ h1 span {
                 <span id="greeting">SELAMAT PAGI, SAYA</span>
             </div>
             <h1>KENZIE ARSA <span>DEWANTARA.</span></h1>
-            <div class="hero-buttons" id="draggableDock" title="Geser kotak menu dengan kursor">
-                <div class="drag-grip" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                </div>
-                <a href="pkl.html" class="g-btn g-btn-special"><span>PKL-SKAGARA</span><span>✦</span></a>
-                <a href="about.html" class="g-btn g-btn-primary"><span>TENTANG SAYA</span><span>→</span></a>
-                <a href="work.html" class="g-btn g-btn-secondary"><span>LIHAT TUGAS</span><span>↗</span></a>
+
+            <div class="hero-buttons" id="glassDock">
+                <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+                <a href="pkl.html" class="g-btn is-active"><span>PKL-SKAGARA</span><span>✦</span></a>
+                <a href="about.html" class="g-btn"><span>TENTANG SAYA</span><span>→</span></a>
+                <a href="work.html" class="g-btn"><span>LIHAT TUGAS</span><span>↗</span></a>
             </div>
         </section>
 
@@ -326,57 +314,39 @@ document.getElementById("profilePhoto").addEventListener("error", function () {
     this.style.display = "none";
 });
 
-// Fitur geser (drag) dengan kursor untuk kotak glass tombol
+// Sliding Bubble Indicator ala Tab Bar iPhone
 (function () {
-    const dock = document.getElementById("draggableDock");
-    let isPointerDown = false;
-    let hasMoved = false;
-    let startX = 0, startY = 0;
-    let currentX = 0, currentY = 0;
-    let originX = 0, originY = 0;
+    const dock = document.getElementById("glassDock");
+    const bubble = document.getElementById("navBubble");
+    const buttons = Array.from(dock.querySelectorAll(".g-btn"));
+    let activeBtn = buttons[0];
 
-    dock.addEventListener("pointerdown", function (e) {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        isPointerDown = true;
-        hasMoved = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        originX = currentX;
-        originY = currentY;
-        dock.classList.add("dragging");
-        // Matikan animation agar transform drag tidak bentrok
-        dock.style.animation = "none";
-        dock.style.opacity = "1";
-    });
+    function moveBubble(target) {
+        if (!target) return;
+        buttons.forEach(b => b.classList.remove("is-active"));
+        target.classList.add("is-active");
+        bubble.style.width = `${target.offsetWidth}px`;
+        bubble.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+        bubble.style.opacity = "1";
+    }
 
-    window.addEventListener("pointermove", function (e) {
-        if (!isPointerDown) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
+    // Posisi awal bubble di tombol pertama
+    window.addEventListener("load", () => moveBubble(activeBtn));
+    window.addEventListener("resize", () => moveBubble(activeBtn));
+    requestAnimationFrame(() => moveBubble(activeBtn));
 
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-            hasMoved = true;
-        }
-
-        currentX = originX + dx;
-        currentY = originY + dy;
-        dock.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-    });
-
-    window.addEventListener("pointerup", function () {
-        if (!isPointerDown) return;
-        isPointerDown = false;
-        dock.classList.remove("dragging");
-    });
-
-    // Cegah link terbuka saat user sebenarnya sedang menggeser kotak
-    dock.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function (e) {
-            if (hasMoved) {
-                e.preventDefault();
-            }
+    // Gerak smooth mengikuti kursor saat diarahkan ke tiap tombol
+    buttons.forEach(btn => {
+        btn.addEventListener("mouseenter", () => moveBubble(btn));
+        btn.addEventListener("focus", () => moveBubble(btn));
+        btn.addEventListener("click", () => {
+            activeBtn = btn;
+            moveBubble(activeBtn);
         });
     });
+
+    // Saat kursor keluar dari dock, bubble kembali smooth ke tombol aktif
+    dock.addEventListener("mouseleave", () => moveBubble(activeBtn));
 })();
 </script>
 </body>
