@@ -34,19 +34,62 @@ html, body {
     z-index: 1;
     width: 100%;
     min-height: 100vh;
-    padding: 40px 5% 130px;
+    padding: 28px 5% 130px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 36px;
+}
+
+/* FOTO LINGKARAN DI ATAS (TIDAK MEPET ATAS POL) */
+.top-avatar-wrap {
+    margin-top: 28px;
+    opacity: 0;
+    animation: revealUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.avatar-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 18px 36px -10px rgba(15, 23, 42, 0.2),
+        0 0 0 1px rgba(15, 23, 42, 0.08);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.avatar-circle:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow:
+        0 24px 44px -12px rgba(15, 23, 42, 0.26),
+        0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-circle:hover img {
+    transform: scale(1.06);
 }
 
 .hero {
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     max-width: 1120px;
     width: 100%;
     text-align: center;
+    padding-bottom: 24px;
 }
 
 /* KEYFRAMES ANIMASI */
@@ -76,7 +119,7 @@ h1 {
     line-height: 0.96;
     letter-spacing: -0.5px;
     opacity: 0;
-    animation: revealUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    animation: revealUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
 }
 
 h1 span {
@@ -171,7 +214,6 @@ h1 span {
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
     padding: 14px 24px;
     border-radius: 999px;
     text-decoration: none;
@@ -186,14 +228,14 @@ h1 span {
     color: #ffffff;
 }
 
-.g-btn span:last-child {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.g-btn.is-active span:last-child {
-    transform: translate(2px, -1px);
-}
-
 @media (max-width: 768px) {
+    .top-avatar-wrap {
+        margin-top: 24px;
+    }
+    .avatar-circle {
+        width: 104px;
+        height: 104px;
+    }
     .bottom-pill-dock {
         bottom: 24px;
         padding: 6px;
@@ -210,6 +252,12 @@ h1 span {
 </head>
 <body>
 <div class="page">
+    <div class="top-avatar-wrap">
+        <div class="avatar-circle">
+            <img src="https://drive.google.com/thumbnail?id=1KkSLelBNB4z7IBDqfuXVHpqL-W2H7Jrj&sz=w1000" alt="Foto Kenzie Arsa Dewantara" id="topAvatar">
+        </div>
+    </div>
+
     <main class="hero">
         <section class="content">
             <h1>HI, I'M <span>KENZIE ARSA DEWANTARA</span></h1>
@@ -221,13 +269,17 @@ h1 span {
 <nav class="bottom-pill-dock" id="pillDock" aria-label="NAVIGASI UTAMA">
     <div class="pill-items" id="pillItems">
         <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
-        <a href="pkl.html" class="g-btn is-active"><span>PKL JOURNAL</span><span>✦</span></a>
-        <a href="work.html" class="g-btn"><span>HOMEWORK</span><span>↗</span></a>
-        <a href="about.html" class="g-btn"><span>ABOUT</span><span>→</span></a>
+        <a href="pkl.html" class="g-btn is-active"><span>PKL JOURNAL</span></a>
+        <a href="work.html" class="g-btn"><span>HOMEWORK</span></a>
+        <a href="about.html" class="g-btn"><span>ABOUT</span></a>
     </div>
 </nav>
 
 <script>
+document.getElementById("topAvatar").addEventListener("error", function () {
+    this.style.display = "none";
+});
+
 (function () {
     const dock = document.getElementById("pillDock");
     const bubble = document.getElementById("navBubble");
