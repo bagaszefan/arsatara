@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugas Sekolah - Kenzie Arsa Dewantara</title>
+    <title>TUGAS SEKOLAH KELAS XII - KENZIE ARSA DEWANTARA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,68 +11,212 @@
 </head>
 <body>
 
-    <header>
-        <h1>Kenzie's Portfolio</h1>
-        <nav>
-            <a href="index.html">Beranda</a>
-            <a href="pkl.html">Jurnal PKL</a>
-            <a href="work.html" class="active">Tugas Sekolah</a>
-            <a href="about.html">Tentang Saya</a>
+    <div class="side-backdrop" id="sideBackdrop"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-label="MENU HALAMAN">
+        <div class="side-drawer-header">
+            <span>MENU HALAMAN</span>
+            <button type="button" class="close-drawer-btn" id="closeDrawerBtn" aria-label="TUTUP MENU">&times;</button>
+        </div>
+        <nav class="side-drawer-list">
+            <a href="index.html">BERANDA</a>
+            <a href="pkl.html">JURNAL PKL</a>
+            <a href="work.html">TUGAS SEKOLAH</a>
+            <a href="about.html">TENTANG SAYA</a>
         </nav>
-    </header>
+    </aside>
 
     <main class="container">
-        <div class="page-title">
-            <h2>Tugas Sekolah</h2>
-            <p>Kumpulan tugas dan proyek dari berbagai mata pelajaran.</p>
+        <div class="work-top-bar">
+            <button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="sideDrawer">
+                <span>MENU</span>
+                <span class="menu-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+
+            <a class="work-site-link" href="https://sites.google.com/view/kenzie-keamananjaringan/beranda" target="_blank" rel="noopener noreferrer">
+                BERANDA UTAMA &#8599;
+            </a>
         </div>
 
-        <div class="grid">
-            <!-- Mapel 1 -->
-            <div class="card">
-                <div>
-                    <span class="mapel-tag">Mata Pelajaran: Produktif / Kejuruan</span>
-                    <h3>[Judul Tugas / Proyek]</h3>
-                    <p>Deskripsi singkat mengenai tugas yang dikerjakan, tujuan pembuatan, dan hasil yang dicapai.</p>
-                </div>
-                <a href="#" class="card-link">Lihat Tugas / File &rarr;</a>
+        <div class="page-title">
+            <h2>TUGAS SEKOLAH</h2>
+            <p>KELAS XII - KUMPULAN TAUTAN TUGAS MATA PELAJARAN</p>
+        </div>
+
+        <div class="work-controls">
+            <div class="work-filters" role="group" aria-label="FILTER MATA PELAJARAN">
+                <button type="button" class="work-filter-btn active" data-category="all">SEMUA</button>
+                <button type="button" class="work-filter-btn" data-category="kejuruan">KEJURUAN</button>
+                <button type="button" class="work-filter-btn" data-category="umum">UMUM</button>
             </div>
 
-            <!-- Mapel 2 -->
-            <div class="card">
-                <div>
-                    <span class="mapel-tag">Mata Pelajaran: Matematika</span>
-                    <h3>[Judul Tugas]</h3>
-                    <p>Deskripsi singkat mengenai materi atau soal yang dikerjakan dalam tugas ini.</p>
-                </div>
-                <a href="#" class="card-link">Lihat Tugas / File &rarr;</a>
+            <div class="work-search">
+                <input type="search" id="workSearch" placeholder="CARI MAPEL ATAU GURU..." aria-label="CARI MAPEL ATAU GURU">
             </div>
+        </div>
 
-            <!-- Mapel 3 -->
-            <div class="card">
+        <div class="grid" id="workGrid">
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/asj-administrasi-sistem-jaringan" target="_blank" rel="noopener noreferrer" data-category="kejuruan" data-search="asj administrasi sistem jaringan ulil luqman p s kom">
                 <div>
-                    <span class="mapel-tag">Mata Pelajaran: Bahasa Indonesia</span>
-                    <h3>[Judul Tugas]</h3>
-                    <p>Deskripsi singkat mengenai tugas teks, makalah, atau presentasi Bahasa Indonesia.</p>
+                    <span class="mapel-tag">ASJ &bull; KEJURUAN</span>
+                    <h3>ADMINISTRASI SISTEM JARINGAN</h3>
+                    <p>ULIL LUQMAN P., S.KOM</p>
                 </div>
-                <a href="#" class="card-link">Lihat Tugas / File &rarr;</a>
-            </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
 
-            <!-- Mapel 4 -->
-            <div class="card">
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/bahasa-indonesia" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="bind bahasa indonesia maria ulfa s pd">
                 <div>
-                    <span class="mapel-tag">Mata Pelajaran: Bahasa Inggris</span>
-                    <h3>[Judul Tugas]</h3>
-                    <p>Deskripsi singkat mengenai tugas menulis, membaca, atau video Bahasa Inggris.</p>
+                    <span class="mapel-tag">BIND &bull; UMUM</span>
+                    <h3>BAHASA INDONESIA</h3>
+                    <p>MARIA ULFA, S.PD</p>
                 </div>
-                <a href="#" class="card-link">Lihat Tugas / File &rarr;</a>
-            </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/bahasa-inggris" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="bing bahasa inggris toetik irawali s pd">
+                <div>
+                    <span class="mapel-tag">BING &bull; UMUM</span>
+                    <h3>BAHASA INGGRIS</h3>
+                    <p>TOETIK IRAWALI, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/bahasa-jawa" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="bjw bahasa jawa agus setiawan s pd">
+                <div>
+                    <span class="mapel-tag">BJW &bull; UMUM</span>
+                    <h3>BAHASA JAWA</h3>
+                    <p>AGUS SETIAWAN, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/bahasa-jepang" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="bjp bahasa jepang irwan retyanto s pd">
+                <div>
+                    <span class="mapel-tag">BJP &bull; UMUM</span>
+                    <h3>BAHASA JEPANG</h3>
+                    <p>IRWAN RETYANTO, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/kj-keamanan-jaringan" target="_blank" rel="noopener noreferrer" data-category="kejuruan" data-search="kj keamanan jaringan heru purnawirawan s kom">
+                <div>
+                    <span class="mapel-tag">KJ &bull; KEJURUAN</span>
+                    <h3>KEAMANAN JARINGAN</h3>
+                    <p>HERU PURNAWIRAWAN, S.KOM</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/matematika" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="mtk matematika rini usmawati s pd">
+                <div>
+                    <span class="mapel-tag">MTK &bull; UMUM</span>
+                    <h3>MATEMATIKA</h3>
+                    <p>RINI USMAWATI, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/agama-katolik?authuser=0" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="pak pendidikan agama katolik rustri marianti s pd">
+                <div>
+                    <span class="mapel-tag">PAK &bull; UMUM</span>
+                    <h3>PENDIDIKAN AGAMA KATOLIK</h3>
+                    <p>RUSTRI MARIANTI, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/pendidikan-pancasila" target="_blank" rel="noopener noreferrer" data-category="umum" data-search="pp pendidikan pancasila alek ribowo s pd">
+                <div>
+                    <span class="mapel-tag">PP &bull; UMUM</span>
+                    <h3>PENDIDIKAN PANCASILA</h3>
+                    <p>ALEK RIBOWO, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+
+            <a class="card" href="https://sites.google.com/view/kenzie-keamananjaringan/tugas-sekolah/tjkn-teknologi-jaringan-kabel-nirkabel" target="_blank" rel="noopener noreferrer" data-category="kejuruan" data-search="tjkn teknologi jaringan kabel nirkabel agus wahyu destriyanto s pd">
+                <div>
+                    <span class="mapel-tag">TJKN &bull; KEJURUAN</span>
+                    <h3>TEKNOLOGI JARINGAN KABEL &amp; NIRKABEL</h3>
+                    <p>AGUS WAHYU DESTRIYANTO, S.PD</p>
+                </div>
+                <span class="card-link">BUKA TUGAS &rarr;</span>
+            </a>
+        </div>
+
+        <div class="work-empty" id="workEmpty">
+            <strong>MATA PELAJARAN TIDAK DITEMUKAN</strong>
+            <p>COBA KATA KUNCINYA DIGANTI ATAU PILIH KATEGORI LAIN.</p>
         </div>
     </main>
 
-    <footer>
-        &copy; 2027 Kenzie Arsa Dewantara. All rights reserved.
-    </footer>
+    <script>
+        (function () {
+            const menuTrigger = document.getElementById('menuTrigger');
+            const sideDrawer = document.getElementById('sideDrawer');
+            const sideBackdrop = document.getElementById('sideBackdrop');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+            function setDrawerState(open) {
+                sideDrawer.classList.toggle('open', open);
+                sideBackdrop.classList.toggle('open', open);
+                menuTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            menuTrigger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setDrawerState(!sideDrawer.classList.contains('open'));
+            });
+
+            closeDrawerBtn.addEventListener('click', function () {
+                setDrawerState(false);
+            });
+
+            sideBackdrop.addEventListener('click', function () {
+                setDrawerState(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setDrawerState(false);
+            });
+
+            const workCards = Array.from(document.querySelectorAll('#workGrid .card'));
+            const filterButtons = Array.from(document.querySelectorAll('.work-filter-btn'));
+            const searchField = document.getElementById('workSearch');
+            const emptyBox = document.getElementById('workEmpty');
+            let selectedCategory = 'all';
+
+            function updateWorkList() {
+                const keyword = searchField.value.toLowerCase().trim();
+                let shownCount = 0;
+
+                workCards.forEach(function (card) {
+                    const matchesCategory = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+                    const matchesKeyword = !keyword || card.dataset.search.includes(keyword);
+                    const shouldShow = matchesCategory && matchesKeyword;
+
+                    card.style.display = shouldShow ? 'flex' : 'none';
+                    if (shouldShow) shownCount++;
+                });
+
+                emptyBox.classList.toggle('show', shownCount === 0);
+            }
+
+            filterButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(function (b) { b.classList.remove('active'); });
+                    button.classList.add('active');
+                    selectedCategory = button.dataset.category;
+                    updateWorkList();
+                });
+            });
+
+            searchField.addEventListener('input', updateWorkList);
+        })();
+    </script>
 
 </body>
 </html>
