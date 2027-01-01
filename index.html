@@ -32,7 +32,7 @@ html, body {
 
 .page {
     position: relative; z-index: 1; width: 100%; min-height: 100vh;
-    padding: 32px 5%; display: flex; align-items: center; justify-content: center;
+    padding: 32px 5% 110px; display: flex; align-items: center; justify-content: center;
 }
 
 .hero {
@@ -65,6 +65,28 @@ html, body {
     }
 }
 
+@keyframes siriPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow:
+            0 0 22px rgba(56, 189, 248, 0.45),
+            0 0 38px rgba(168, 85, 247, 0.28),
+            inset 0 0 12px rgba(255, 255, 255, 0.85);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow:
+            0 0 30px rgba(56, 189, 248, 0.65),
+            0 0 48px rgba(236, 72, 153, 0.35),
+            inset 0 0 14px rgba(255, 255, 255, 0.95);
+    }
+}
+
+@keyframes siriSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 .content { display: flex; flex-direction: column; align-items: flex-start; }
 
 /* 1. Badge muncul pertama */
@@ -89,7 +111,7 @@ html, body {
 /* 2. Nama utama muncul kedua */
 h1 {
     font-family: 'Anton', sans-serif; font-size: clamp(46px, 5.8vw, 82px);
-    font-weight: 400; line-height: 0.93; letter-spacing: -0.5px; margin-bottom: 26px;
+    font-weight: 400; line-height: 0.93; letter-spacing: -0.5px; margin-bottom: 10px;
     opacity: 0;
     animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
 }
@@ -100,90 +122,12 @@ h1 span {
 }
 @keyframes gradientText { from { background-position: 0% center; } to { background-position: 200% center; } }
 
-/* 3. iPhone Glass Dock dengan Sliding Bubble Indicator */
-.hero-buttons {
-    position: relative;
-    display: inline-flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 4px;
-    padding: 6px;
-    border-radius: 999px;
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(255, 255, 255, 0.32) 100%
-    );
-    backdrop-filter: blur(24px) saturate(190%);
-    -webkit-backdrop-filter: blur(24px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    box-shadow:
-        0 18px 40px -12px rgba(15, 23, 42, 0.16),
-        inset 0 1px 1px rgba(255, 255, 255, 0.95),
-        inset 0 -1px 1px rgba(15, 23, 42, 0.05);
-    opacity: 0;
-    animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-}
-
-/* Kapsul kaca yang meluncur mengikuti kursor (seperti tab bar iPhone) */
-.nav-bubble {
-    position: absolute;
-    top: 6px;
-    left: 0;
-    height: calc(100% - 12px);
-    width: 120px;
-    border-radius: 999px;
-    background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.92) 0%,
-        rgba(30, 41, 59, 0.88) 100%
-    );
-    box-shadow:
-        0 8px 20px -4px rgba(15, 23, 42, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    pointer-events: none;
-    z-index: 0;
-    transition:
-        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.25s ease;
-    opacity: 0;
-}
-
-.g-btn {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #334155;
-    white-space: nowrap;
-    transition: color 0.3s ease;
-}
-
-.g-btn.is-active {
-    color: #ffffff;
-}
-
-.g-btn span:last-child {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.g-btn.is-active span:last-child {
-    transform: translate(2px, -1px);
-}
-
-/* 4. Kartu foto muncul keempat dengan efek scale */
+/* 3. Kartu foto muncul ketiga dengan efek scale */
 .visual {
     display: flex; align-items: center; justify-content: center;
     perspective: 1000px;
     opacity: 0;
-    animation: revealCard 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+    animation: revealCard 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
 }
 
 .photo-card {
@@ -258,17 +202,163 @@ h1 span {
     transform: translateY(-2px);
 }
 
+/* 4. SIRI ORB DI TENGAH BAWAH -> TRANSISI KE SLIDING PILL DOCK */
+.bottom-siri-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    padding: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.38) 100%
+    );
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 18px 40px -12px rgba(15, 23, 42, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    transition:
+        width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Lingkaran bercahaya ala Siri saat belum terbuka */
+.siri-orb {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #38bdf8,
+        #a855f7,
+        #ec4899,
+        #34d399,
+        #38bdf8
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: siriPulse 2.4s ease-in-out infinite, siriSpin 6s linear infinite;
+    transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.siri-orb::after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.65));
+    box-shadow: inset 0 0 8px rgba(168, 85, 247, 0.35);
+}
+
+/* Wadah tombol di dalam pill saat mekar */
+.pill-items {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.92);
+    transition: opacity 0.32s ease 0.1s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    white-space: nowrap;
+}
+
+/* Kapsul kaca yang meluncur smooth mengikuti kursor */
+.nav-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 110px;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(30, 41, 59, 0.88) 100%
+    );
+    box-shadow:
+        0 8px 20px -4px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease;
+}
+
+.g-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    transition: color 0.28s ease;
+}
+
+.g-btn.is-active {
+    color: #ffffff;
+}
+
+/* Saat kursor mengarah ke area Siri (atau diklik / aktif) */
+.bottom-siri-dock.is-expanded {
+    width: auto;
+    max-width: calc(100vw - 24px);
+    height: 52px;
+    padding: 6px;
+    cursor: default;
+    box-shadow:
+        0 20px 44px -10px rgba(15, 23, 42, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.bottom-siri-dock.is-expanded .siri-orb {
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+}
+
+.bottom-siri-dock.is-expanded .pill-items {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
 @media (max-width: 768px) {
     .hero { display: flex; flex-direction: column; text-align: center; gap: 32px; }
     .content { align-items: center; }
-    .hero-buttons {
-        max-width: 100%;
+    .photo-card { width: 215px; height: 280px; }
+    .bottom-siri-dock.is-expanded {
         overflow-x: auto;
         scrollbar-width: none;
     }
-    .hero-buttons::-webkit-scrollbar { display: none; }
-    .g-btn { padding: 10px 15px; font-size: 10.5px; }
-    .photo-card { width: 215px; height: 280px; }
+    .bottom-siri-dock.is-expanded::-webkit-scrollbar { display: none; }
+    .g-btn { padding: 9px 13px; font-size: 10px; }
 }
 </style>
 </head>
@@ -281,13 +371,6 @@ h1 span {
                 <span id="greeting">SELAMAT PAGI, SAYA</span>
             </div>
             <h1>KENZIE ARSA <span>DEWANTARA.</span></h1>
-
-            <div class="hero-buttons" id="glassDock">
-                <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
-                <a href="pkl.html" class="g-btn is-active"><span>PKL-SKAGARA</span><span>✦</span></a>
-                <a href="about.html" class="g-btn"><span>TENTANG SAYA</span><span>→</span></a>
-                <a href="work.html" class="g-btn"><span>LIHAT TUGAS</span><span>↗</span></a>
-            </div>
         </section>
 
         <section class="visual">
@@ -298,6 +381,17 @@ h1 span {
         </section>
     </main>
 </div>
+
+<!-- LINGKARAN ALA SIRI DI TENGAH BAWAH -->
+<nav class="bottom-siri-dock" id="siriDock" aria-label="NAVIGASI UTAMA">
+    <div class="siri-orb" id="siriOrb" aria-hidden="true"></div>
+    <div class="pill-items" id="pillItems">
+        <div class="nav-bubble" id="navBubble" aria-hidden="true"></div>
+        <a href="pkl.html" class="g-btn is-active"><span>PKL JOURNAL</span><span>✦</span></a>
+        <a href="work.html" class="g-btn"><span>HOMEWORK</span><span>↗</span></a>
+        <a href="about.html" class="g-btn"><span>ABOUT</span><span>→</span></a>
+    </div>
+</nav>
 
 <script>
 function updateGreeting() {
@@ -314,12 +408,12 @@ document.getElementById("profilePhoto").addEventListener("error", function () {
     this.style.display = "none";
 });
 
-// Sliding Bubble Indicator ala Tab Bar iPhone
 (function () {
-    const dock = document.getElementById("glassDock");
+    const dock = document.getElementById("siriDock");
     const bubble = document.getElementById("navBubble");
     const buttons = Array.from(dock.querySelectorAll(".g-btn"));
     let activeBtn = buttons[0];
+    let hideTimer = null;
 
     function moveBubble(target) {
         if (!target) return;
@@ -330,23 +424,48 @@ document.getElementById("profilePhoto").addEventListener("error", function () {
         bubble.style.opacity = "1";
     }
 
-    // Posisi awal bubble di tombol pertama
-    window.addEventListener("load", () => moveBubble(activeBtn));
-    window.addEventListener("resize", () => moveBubble(activeBtn));
-    requestAnimationFrame(() => moveBubble(activeBtn));
+    function expandDock() {
+        clearTimeout(hideTimer);
+        dock.classList.add("is-expanded");
+        requestAnimationFrame(() => moveBubble(activeBtn));
+    }
 
-    // Gerak smooth mengikuti kursor saat diarahkan ke tiap tombol
+    function collapseDock() {
+        hideTimer = setTimeout(() => {
+            dock.classList.remove("is-expanded");
+            bubble.style.opacity = "0";
+        }, 220);
+    }
+
+    // Saat kursor masuk ke lingkaran Siri / dock -> langsung muncul sliding pill
+    dock.addEventListener("mouseenter", expandDock);
+    dock.addEventListener("mouseleave", collapseDock);
+
+    // Dukungan klik/tap (terutama di HP atau saat memakai keyboard)
+    dock.addEventListener("click", function (e) {
+        if (!dock.classList.contains("is-expanded")) {
+            e.preventDefault();
+            expandDock();
+        }
+    });
+
     buttons.forEach(btn => {
         btn.addEventListener("mouseenter", () => moveBubble(btn));
-        btn.addEventListener("focus", () => moveBubble(btn));
+        btn.addEventListener("focus", () => {
+            expandDock();
+            moveBubble(btn);
+        });
         btn.addEventListener("click", () => {
             activeBtn = btn;
             moveBubble(activeBtn);
         });
     });
 
-    // Saat kursor keluar dari dock, bubble kembali smooth ke tombol aktif
-    dock.addEventListener("mouseleave", () => moveBubble(activeBtn));
+    window.addEventListener("resize", () => {
+        if (dock.classList.contains("is-expanded")) {
+            moveBubble(activeBtn);
+        }
+    });
 })();
 </script>
 </body>
